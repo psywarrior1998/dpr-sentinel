@@ -1,0 +1,81 @@
+version: "2.0.0"
+standard_basis: "Deterministic Engineering Physics Validators (IRC:37, IRC:73, IRC:SP:84, IRC:SP:87, IRC:SP:13, MoRTH)"
+rules:
+  - rule_id: R-PHYS-001
+    rule_name: Volumetric BOQ Pavement Quantity Verification
+    category: technical_physics
+    severity: critical
+    reference: "MoRTH Section 500 & IRC:37 Pavement Crust"
+    tolerance_percent: 5.0
+    logic: Compute expected pavement layer volume = Sum over homogeneous stretches of (Stretch Length * Carriageway Width * Layer Thickness) and compare against BOQ quantity (cum).
+    failure_message: BOQ pavement material quantity deviates materially (>5%) from geometric design volume (L x W x T).
+    recommendation: Audit BOQ pavement quantity sheets for stretch length, carriageway/paved shoulder width, or layer thickness mismatch.
+
+  - rule_id: R-PHYS-002
+    rule_name: Hydrology Rational Formula Check (Q = C.I.A / 3.6)
+    category: technical_physics
+    severity: critical
+    reference: "IRC:SP:13 / IRC:SP:42 Rational Method"
+    tolerance_percent: 8.0
+    logic: Given catchment area A (sq km), rainfall intensity I (mm/hr), and runoff coefficient C (default 0.65 if stated), verify reported design discharge Q against Q = (C * I * A) / 3.6.
+    failure_message: Reported design flood discharge deviates from Rational Formula Q = C*I*A/3.6 beyond tolerance.
+    recommendation: Verify catchment area units (sq km vs ha), runoff coefficient C, and rainfall intensity calculations.
+
+  - rule_id: R-PHYS-003
+    rule_name: Culvert Hydraulic Capacity vs Design Discharge (Manning's Check)
+    category: technical_physics
+    severity: critical
+    reference: "IRC:SP:13 Hydraulic Design of Culverts"
+    logic: Calculate culvert hydraulic capacity Q_cap using Manning's formula (1/n * A * R^(2/3) * S^(1/2)) from reported vent dimensions and slope, and verify Q_cap >= Q_design.
+    failure_message: Proposed culvert/drain hydraulic capacity is inadequate for the stated design discharge (Q_cap < Q_design).
+    recommendation: Increase culvert vent size/number of cells or verify bed slope and afflux design per IRC:SP:13.
+
+  - rule_id: R-PHYS-004
+    rule_name: Horizontal Curve Radius vs Design Speed Coupling
+    category: technical_physics
+    severity: critical
+    reference: "IRC:73 / IRC:SP:84 / IRC:SP:87 Geometric Design"
+    logic: Verify minimum horizontal curve radius R_min >= V^2 / (127 * (e_max + f)), where V = design speed (km/h), e_max = 0.07, f = 0.15.
+    failure_message: Minimum horizontal curve radius is below the IRC physical minimum for the stated design speed.
+    recommendation: Increase curve radius or introduce speed restriction with appropriate warning signage and safety audit justification.
+
+  - rule_id: R-PHYS-005
+    rule_name: Stopping Sight Distance (SSD) Adequacy Check
+    category: technical_physics
+    severity: major
+    reference: "IRC:73 / IRC:SP:84 Sight Distance"
+    logic: Verify stated Stopping Sight Distance >= 0.278*V*t + V^2/(254*f) with t = 2.5s, f = 0.35.
+    failure_message: Stated Stopping Sight Distance (SSD) is insufficient for the project design speed.
+    recommendation: Recompute SSD for design speed and ruling gradient, and adjust vertical/horizontal alignment clearances.
+
+  - rule_id: R-PHYS-006
+    rule_name: VUP / Flyover / Underpass Vertical Clearance Minimum
+    category: technical_physics
+    severity: critical
+    reference: "IRC:SP:84 / IRC:SP:87 Clause 2.10"
+    min_value: 5.5
+    unit: m
+    logic: Minimum vertical clearance for Vehicular Underpasses (VUP), Flyovers, and ROBs on National Highways must be >= 5.5 m.
+    failure_message: Proposed structure vertical clearance is below the mandatory 5.5 m minimum.
+    recommendation: Revise GAD profile / deck soffit level to ensure >= 5.5 m clear headroom over carriageway.
+
+  - rule_id: R-PHYS-007
+    rule_name: Subgrade CBR Adequacy & IRC:37 Crust Compliance
+    category: technical_physics
+    severity: major
+    reference: "IRC:37-2018 / IRC:SP:84"
+    min_cbr_percent: 8.0
+    logic: Effective subgrade CBR for National Highways should typically be >= 8% (or require lime/cement stabilization or imported borrow earth in BOQ), and flexible crust must include GSB + WMM + DBM + BC.
+    failure_message: Design Subgrade CBR is below 8% without documented stabilization/replacement or pavement crust layers are incomplete.
+    recommendation: Specify subgrade replacement/stabilization with corresponding BOQ item or recompute IRC:37 layer thicknesses for actual CBR.
+
+  - rule_id: R-PHYS-008
+    rule_name: Maximum Superelevation Limit Check
+    category: technical_physics
+    severity: major
+    reference: "IRC:73 / IRC:SP:84"
+    max_value: 7.0
+    unit: "%"
+    logic: Superelevation in plain/rolling terrain must not exceed 7.0%.
+    failure_message: Stated superelevation exceeds the IRC maximum limit of 7.0%.
+    recommendation: Limit superelevation to <= 7.0% (or <= 5.0% in urban stretches) and increase curve radius if required.

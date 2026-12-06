@@ -1,0 +1,42 @@
+{
+  "dataset_name": "NHAI_NH48_Golden_Benchmark_v2",
+  "expected_parameters": [
+    { "key": "nh_number", "expected": "NH-48" },
+    { "key": "start_chainage_km", "expected": 12.0 },
+    { "key": "end_chainage_km", "expected": 54.5 },
+    { "key": "design_speed_kmph", "expected": 100 },
+    { "key": "design_traffic_msa", "expected": 45 },
+    { "key": "bc_layer_thickness_mm", "expected": 40 },
+    { "key": "wmm_layer_thickness_mm", "expected": 250 },
+    { "key": "gsb_layer_thickness_mm", "expected": 200 },
+    { "key": "lane_width_m", "expected": 3.5 },
+    { "key": "carriageway_width_m", "expected": 14.0 },
+    { "key": "superelevation_percent", "expected": 7.0 },
+    { "key": "base_year_aadt", "expected": 18500 },
+    { "key": "design_year_aadt", "expected": 34200 },
+    { "key": "catchment_area_sq_km", "expected": 12.4 },
+    { "key": "rainfall_intensity_mm_hr", "expected": 85 },
+    { "key": "design_discharge_cumecs", "expected": 24.6 }
+  ],
+  "expected_findings": [
+    { "ruleId": "R-COMP-010", "description": "Missing Environmental / Forest Clearance" },
+    { "ruleId": "R-COMP-011", "description": "Missing Stage Road Safety Audit (IRC:SP:88)" },
+    { "ruleId": "R-XDOC-001", "description": "Project length conflict (42.5 km vs 41.2 km)" },
+    { "ruleId": "R-XDOC-002", "description": "Lane count conflict (4-lane vs 6-lane)" },
+    { "ruleId": "R-XDOC-004", "description": "DBM thickness conflict (100 mm vs 80 mm)" },
+    { "ruleId": "R-XDOC-006", "description": "Subgrade CBR conflict (8.0% vs 6.5%)" },
+    { "ruleId": "R-XDOC-008", "description": "Culvert vent size conflict (2x1.2x1.2 vs 2x1.5x1.5)" },
+    { "ruleId": "R-XDOC-009", "description": "Culvert count conflict (45 nos vs 42 nos)" },
+    { "ruleId": "R-XDOC-010", "description": "Project cost mismatch (425 Cr vs 448.5 Cr)" },
+    { "ruleId": "R-NUM-001", "description": "Chainage span vs declared length" },
+    { "ruleId": "R-NUM-005", "description": "BOQ Quantity x Rate != Amount" },
+    { "ruleId": "R-NUM-007", "description": "Non-monotonic culvert chainage jump" },
+    { "ruleId": "R-PHYS-001", "description": "Volumetric BOQ DBM check" },
+    { "ruleId": "R-PHYS-002", "description": "Hydrology Rational Formula check" },
+    { "ruleId": "R-PHYS-003", "description": "Manning Culvert hydraulic deficit" },
+    { "ruleId": "R-PHYS-004", "description": "Horizontal curve radius < R_min" },
+    { "ruleId": "R-PHYS-005", "description": "SSD < IRC minimum" },
+    { "ruleId": "R-PHYS-006", "description": "VUP Vertical clearance 4.8m < 5.5m" },
+    { "ruleId": "R-PHYS-007", "description": "Subgrade CBR 6.5% < 8% without stabilization" }
+  ]
+}

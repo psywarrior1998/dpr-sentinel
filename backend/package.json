@@ -1,0 +1,35 @@
+{
+  "name": "@dpr-sentinel/backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "tsx --test tests/*.test.ts",
+    "generate:sample": "tsx src/scripts/generateSampleDpr.ts",
+    "eval": "tsx src/scripts/runEvaluation.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "pdfkit": "^0.15.2",
+    "tesseract.js": "^6.0.1",
+    "xlsx": "^0.18.5",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.13.4",
+    "@types/pdfkit": "^0.13.7",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

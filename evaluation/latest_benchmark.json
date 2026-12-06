@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-06T15:10:01.028Z",
+  "documentsProcessed": 7,
+  "pagesProcessed": 9,
+  "parametersExtracted": 57,
+  "rulesExecuted": 39,
+  "findingsDetected": 19,
+  "parameterRecall": 1,
+  "findingRecall": 1,
+  "evidenceLinkAccuracy": 1,
+  "completenessScore": 85,
+  "endToEndLatencyMs": 257
+}

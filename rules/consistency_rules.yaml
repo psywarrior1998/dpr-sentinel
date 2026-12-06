@@ -1,0 +1,107 @@
+version: "2.0.0"
+rules:
+  - rule_id: R-XDOC-001
+    rule_name: Project Length Cross-Document Consistency
+    category: cross_document_consistency
+    severity: critical
+    parameter_key: project_length_km
+    tolerance: 0.05
+    unit: km
+    logic: Declared project length must match across Main Report, Design Report, Drawings/TCS, and BOQ.
+    failure_message: Project length conflicts across DPR volumes.
+    recommendation: Align project length across Main Report Salient Features, Design Basis Report, TCS Schedule, and BOQ abstract.
+
+  - rule_id: R-XDOC-002
+    rule_name: Number of Lanes Cross-Document Consistency
+    category: cross_document_consistency
+    severity: critical
+    parameter_key: number_of_lanes
+    tolerance: 0
+    logic: Lane configuration (e.g., 4-lane vs 6-lane) must agree across Main Report, Design Report, Drawings, and BOQ.
+    failure_message: Laning configuration mismatch across DPR documents (possible stale template or partial revision).
+    recommendation: Reconcile lane configuration across all chapters, TCS drawings, and BOQ item descriptions.
+
+  - rule_id: R-XDOC-003
+    rule_name: Design Speed Consistency (Main vs Geometric Design)
+    category: cross_document_consistency
+    severity: major
+    parameter_key: design_speed_kmph
+    tolerance: 0
+    unit: km/h
+    logic: Ruling design speed must be consistent across Main Report, Geometric Design Report, and Alignment Drawings.
+    failure_message: Design speed differs between reports/drawings.
+    recommendation: Confirm ruling/minimum design speed per terrain classification and update conflicting tables.
+
+  - rule_id: R-XDOC-004
+    rule_name: Bituminous Layer (DBM/BC) Thickness Consistency
+    category: cross_document_consistency
+    severity: critical
+    parameter_key: bituminous_layer_thickness_mm
+    tolerance: 0
+    unit: mm
+    logic: DBM and BC thicknesses in Pavement Design Report must match Main Report, TCS Drawings, and BOQ descriptions.
+    failure_message: Bituminous layer thickness (DBM/BC) differs between Design Report, Drawings, and/or BOQ.
+    recommendation: Reconcile pavement crust composition across IRC:37 Design Report, TCS drawings, and BOQ items.
+
+  - rule_id: R-XDOC-005
+    rule_name: Granular Base & Subbase (WMM/GSB) Thickness Consistency
+    category: cross_document_consistency
+    severity: critical
+    parameter_key: granular_layer_thickness_mm
+    tolerance: 0
+    unit: mm
+    logic: WMM and GSB thicknesses must agree across Pavement Design Report, TCS Drawings, and BOQ.
+    failure_message: Granular pavement layer (WMM/GSB) thickness differs across documents.
+    recommendation: Reconcile WMM and GSB thickness specifications across Design Report, TCS, and BOQ.
+
+  - rule_id: R-XDOC-006
+    rule_name: Subgrade CBR Consistency (Materials vs Pavement Design)
+    category: cross_document_consistency
+    severity: critical
+    parameter_key: subgrade_cbr_percent
+    tolerance: 0.2
+    unit: "%"
+    logic: Design Subgrade CBR used in IRC:37 pavement crust calculations must match Materials/Geotech test summary.
+    failure_message: Design Subgrade CBR in Pavement Design conflicts with Geotechnical/Materials Report CBR.
+    recommendation: Either adopt the tested CBR from Materials Report or specify subgrade stabilization/borrow earth in BOQ.
+
+  - rule_id: R-XDOC-007
+    rule_name: Design Traffic (MSA) Consistency (Traffic vs Pavement Design)
+    category: cross_document_consistency
+    severity: major
+    parameter_key: design_traffic_msa
+    tolerance_percent: 2.0
+    unit: MSA
+    logic: Cumulative design traffic (MSA) from Traffic Study must match the value used for Pavement Design.
+    failure_message: Design traffic (MSA) differs between Traffic Study and Pavement Design Report.
+    recommendation: Re-run IRC:37 crust design using the finalized Traffic Study MSA or update the Traffic summary.
+
+  - rule_id: R-XDOC-008
+    rule_name: Culvert & Drainage Size Consistency (Drainage vs Drawings vs BOQ)
+    category: cross_document_consistency
+    severity: major
+    parameter_key: culvert_size
+    logic: Proposed culvert/CD structure dimensions in Drainage Report must match Structure/GAD Drawings and BOQ.
+    failure_message: Culvert dimensions or counts diverge between Hydrology Report, GAD/Drawings, and BOQ.
+    recommendation: Align CD structure schedule across Hydrology Report, GAD drawings, and BOQ quantities.
+
+  - rule_id: R-XDOC-009
+    rule_name: Structure Inventory Count Consistency
+    category: cross_document_consistency
+    severity: major
+    parameter_key: structure_counts
+    tolerance: 0
+    logic: Counts of Major Bridges, Minor Bridges, VUPs, ROBs, and Culverts must match across Main Report, Structures Report, and BOQ.
+    failure_message: Structure counts conflict between Main Report, Structures Schedule, and BOQ.
+    recommendation: Reconcile structure inventory table across Volume I, Structures Report, GAD list, and BOQ.
+
+  - rule_id: R-XDOC-010
+    rule_name: Total Project Civil Cost Reconciliation (Main Report vs BOQ)
+    category: cross_document_consistency
+    severity: major
+    parameter_key: total_project_cost_crore
+    tolerance_percent: 1.0
+    unit: INR Crore
+    logic: Civil / Total Project Cost reported in Main Report Executive Summary must match BOQ Cost Abstract.
+    failure_message: Project Cost in Main Report does not reconcile with BOQ Abstract of Cost.
+    recommendation: Update Main Report financial summary to reflect the latest BOQ Cost Abstract.

@@ -1,0 +1,72 @@
+version: "2.0.0"
+rules:
+  - rule_id: R-NUM-001
+    rule_name: Chainage Arithmetic & Project Length Consistency
+    category: numerical_sanity
+    severity: critical
+    tolerance: 0.05
+    unit: km
+    logic: End chainage must exceed start chainage, and (end_chainage_km - start_chainage_km) must match declared project_length_km within 0.05 km (50 m) unless bypass/realignment delta is explicitly stated.
+    failure_message: Project length does not reconcile with (End Chainage - Start Chainage).
+    recommendation: Reconcile Start Chainage, End Chainage, and Net Design Length (explain any bypass/realignment chainage equation).
+
+  - rule_id: R-NUM-002
+    rule_name: Positive Engineering Dimensions & Quantities
+    category: numerical_sanity
+    severity: critical
+    logic: All extracted lengths, layer thicknesses, lane widths, curve radii, discharges, and BOQ quantities must be strictly positive (> 0).
+    failure_message: Zero or negative engineering dimension/quantity detected.
+    recommendation: Correct erroneous zero or negative entry in the source table or BOQ item.
+
+  - rule_id: R-NUM-003
+    rule_name: Lane Width Plausibility (IRC:SP:84 / IRC:SP:87)
+    category: numerical_sanity
+    severity: major
+    min_value: 3.0
+    max_value: 3.75
+    unit: m
+    logic: Standard highway carriageway lane width must fall within [3.0 m, 3.75 m] (standard 3.5 m).
+    failure_message: Extracted lane width falls outside standard IRC range (3.0 m - 3.75 m).
+    recommendation: Verify lane width against applicable IRC:SP:73 / IRC:SP:84 / IRC:SP:87 cross-section standards.
+
+  - rule_id: R-NUM-004
+    rule_name: Traffic Growth Consistency (Base vs Design Year AADT)
+    category: numerical_sanity
+    severity: major
+    logic: If traffic growth rate > 0%, Design Year AADT must be strictly greater than Base Year AADT.
+    failure_message: Design Year AADT is not greater than Base Year AADT despite positive growth projection.
+    recommendation: Audit traffic projection tables and compounded growth formula in the Traffic Study chapter.
+
+  - rule_id: R-NUM-005
+    rule_name: BOQ Line-Item Arithmetic (Quantity x Rate = Amount)
+    category: numerical_sanity
+    severity: major
+    tolerance_percent: 0.5
+    logic: Each BOQ line item's Amount must equal Quantity * Rate within 0.5% rounding tolerance.
+    failure_message: BOQ line-item arithmetic discrepancy detected (Quantity x Rate != Amount).
+    recommendation: Recalculate BOQ spreadsheet formulas and verify unit conversions before financial appraisal.
+
+  - rule_id: R-NUM-006
+    rule_name: BOQ Abstract Sum vs Grand Total
+    category: numerical_sanity
+    severity: major
+    tolerance_percent: 0.5
+    logic: Sum of itemized BOQ amounts must reconcile with the reported BOQ Sub-Total / Project Civil Cost.
+    failure_message: Sum of extracted BOQ line items diverges from reported BOQ summary total.
+    recommendation: Verify Abstract of Cost summation and contingency/GST percentage escalations.
+
+  - rule_id: R-NUM-007
+    rule_name: Chainage Sequence Monotonicity & Duplicate Detection
+    category: numerical_sanity
+    severity: major
+    logic: Chainage entries in alignment, TCS, and culvert schedules should progress monotonically without unexplained duplicates or backward jumps.
+    failure_message: Duplicate or non-monotonic chainage entries detected in project schedules.
+    recommendation: Audit chainage schedules for overlapping TCS stretches, duplicate culvert IDs, or misordered rows.
+
+  - rule_id: R-NUM-008
+    rule_name: BOQ / Cost Recap Sub-Estimate Continuity
+    category: numerical_sanity
+    severity: moderate
+    logic: Numbered Sub-Estimates in Cost Recapitulation sheets should increment continuously without missing section numbers.
+    failure_message: Missing or skipped Sub-Estimate number detected in Cost Recapitulation sheet.
+    recommendation: Clarify omitted Sub-Estimate numbers or renumber Cost Recapitulation summary sequentially.

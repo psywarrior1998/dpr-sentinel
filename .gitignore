@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript caches
+dist/
+*.tsbuildinfo
+
+# Local runtime data, SQLite databases & uploads
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Large reference datasets & hackathon submission archives
+nhai_reference_data/
+submission_package/
+*.zip
+*.mp4
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS / Editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/

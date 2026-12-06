@@ -1,0 +1,134 @@
+version: "2.0.0"
+standard_basis: "NHAI DPR Stage Checklist & RFP Schedule Structure (IRC:SP:19 / IRC:SP:84 / IRC:SP:87)"
+rules:
+  - rule_id: R-COMP-001
+    rule_name: Main DPR Report Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [main_report]
+    logic: At least one document classified as main_report must be present in the DPR package.
+    failure_message: Main DPR Report is missing from the uploaded package.
+    recommendation: Upload the Main DPR Report (Volume I) with executive summary and project salient features.
+
+  - rule_id: R-COMP-002
+    rule_name: Geometric & Pavement Design Report Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, mixed]
+    required_doc_types: [design_report]
+    logic: Design Report covering geometric and pavement design must be submitted.
+    failure_message: Pavement / Geometric Design Report is missing from the package.
+    recommendation: Include the Design Report with IRC:37 pavement crust design and IRC:73/SP:84 geometric design tables.
+
+  - rule_id: R-COMP-003
+    rule_name: Traffic Survey & Forecast Study Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, mixed]
+    required_doc_types: [traffic_report]
+    logic: Traffic survey (7-day ATCC/classified volume count, PCU, MSA forecast) must be included as a report or dedicated chapter.
+    failure_message: Traffic Survey & Forecast Study documentation is missing or not detected.
+    recommendation: Upload the Traffic Study report or ensure Traffic Forecast & MSA calculations are included.
+
+  - rule_id: R-COMP-004
+    rule_name: Hydrology & Drainage Design Report Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [drainage_report]
+    logic: Hydrology and CD/drainage design report must be present.
+    failure_message: Hydrology & Drainage Design Report is missing from the DPR package.
+    recommendation: Upload the Hydrology and Drainage Design Report with catchment, rainfall intensity, and culvert sizing calculations.
+
+  - rule_id: R-COMP-005
+    rule_name: Materials & Geotechnical Investigation Report Presence
+    category: completeness
+    severity: major
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [materials_report]
+    logic: Materials, borrow area, and geotechnical/subgrade CBR investigation report must be present.
+    failure_message: Materials & Geotechnical Investigation Report is missing.
+    recommendation: Upload soil/CBR test logs, quarry/borrow area leads, and aggregate quality results.
+
+  - rule_id: R-COMP-006
+    rule_name: Structures & Bridges Schedule Presence
+    category: completeness
+    severity: major
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [structures_report]
+    logic: Structures design report / bridge, VUP, ROB, and culvert inventory must be present.
+    failure_message: Structures & Bridge Design Report is missing from the DPR package.
+    recommendation: Upload the Structures report covering Major/Minor Bridges, VUPs/PUPs, ROBs, and GAD schedule.
+
+  - rule_id: R-COMP-007
+    rule_name: Bill of Quantities (BOQ) & Cost Estimate Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [boq]
+    logic: Detailed BOQ and Cost Estimate document (PDF or Excel/CSV) must be present.
+    failure_message: Bill of Quantities (BOQ) / Cost Estimate is missing from the package.
+    recommendation: Upload the itemized BOQ (MoRTH item codes, quantities, rates, and abstract of cost).
+
+  - rule_id: R-COMP-008
+    rule_name: Alignment, TCS & GAD Drawings Presence
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_doc_types: [drawings]
+    logic: Typical Cross Sections (TCS), Plan & Profile (L-Section), or GAD drawings must be submitted.
+    failure_message: Engineering Drawings (TCS / Plan & Profile / GAD) are missing.
+    recommendation: Upload the Drawings volume containing TCS schedules, alignment plan/profile, and structure GADs.
+
+  - rule_id: R-COMP-009
+    rule_name: Land Acquisition & ROW Plan Presence
+    category: completeness
+    severity: major
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, mixed]
+    required_doc_types: [land_acquisition]
+    required_keywords: ["land acquisition", "right of way", "row", "3a", "3d", "khasra"]
+    logic: Land Acquisition (3A/3D status) and ROW details must appear either as a dedicated document or mandatory section.
+    failure_message: Land Acquisition / ROW schedule details were not found in the DPR package.
+    recommendation: Include existing vs. proposed ROW schedule, 3A/3D notification status, and LA cost estimate.
+
+  - rule_id: R-COMP-010
+    rule_name: Environmental & Forest Clearance Documentation
+    category: completeness
+    severity: major
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, mixed]
+    required_doc_types: [environment_report]
+    required_keywords: ["environmental clearance", "eia", "emp", "forest clearance", "wildlife", "tree felling"]
+    logic: Environmental Impact Assessment / EMP / Forest Clearance status must be documented.
+    failure_message: Environmental / Forest Clearance (EIA/EMP) annexure or section is missing.
+    recommendation: Attach Environmental & Forest Clearance applicability, tree-felling inventory, and EMP budget.
+
+  - rule_id: R-COMP-011
+    rule_name: Road Safety Audit (IRC:SP:88) Presence
+    category: completeness
+    severity: major
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, mixed]
+    required_keywords: ["road safety audit", "rsa", "irc:sp:88", "black spot", "crash barrier"]
+    logic: DPR stage Road Safety Audit (RSA) reference per IRC:SP:88 and MoRTH guidelines must be included.
+    failure_message: Stage Road Safety Audit (IRC:SP:88) documentation or compliance table is missing.
+    recommendation: Incorporate the DPR-stage Road Safety Audit report and designer's compliance response matrix.
+
+  - rule_id: R-COMP-012
+    rule_name: Project Start & End Chainage Declaration
+    category: completeness
+    severity: critical
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_parameters: [start_chainage_km, end_chainage_km, project_length_km]
+    logic: Start chainage, end chainage, and net project length must be explicitly stated.
+    failure_message: One or more core project chainage identifiers (start, end, or length) are missing.
+    recommendation: Explicitly state Start Chainage, End Chainage, and Design Length in the Main Report Salient Features table.
+
+  - rule_id: R-COMP-013
+    rule_name: Document Revision Control & Sign-Off Block
+    category: completeness
+    severity: moderate
+    applicable_project_types: [two_laning, four_laning, six_laning, expressway, bridge, mixed]
+    required_keywords: ["revision", "prepared by", "checked by", "approved by", "rev"]
+    logic: Documents should contain revision control metadata and consultant sign-off blocks.
+    failure_message: Revision history or consultant sign-off block is incomplete across submitted reports.
+    recommendation: Ensure every DPR volume includes a revision control sheet with Prepared/Checked/Approved signatures and dates.

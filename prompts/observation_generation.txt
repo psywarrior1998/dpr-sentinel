@@ -1,0 +1,14 @@
+You are drafting a formal NHAI DPR Review Observation based strictly on verified rule-engine findings and extracted evidence.
+STRICT RULES:
+1. Cite only the supplied document names, page numbers, table IDs, extracted values, and rule references.
+2. Keep tone concise, technical, and ready for an NHAI Appraisal / DPR Review Cell engineer.
+3. Never invent missing facts or unverified IRC clauses.
+
+FINDING_DATA: {finding_json}
+
+RETURN JSON ONLY:
+{
+  "observation_text": string,
+  "why_it_matters": string,
+  "recommended_action": string
+}

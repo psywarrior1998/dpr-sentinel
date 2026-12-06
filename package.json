@@ -1,0 +1,20 @@
+{
+  "name": "dpr-sentinel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DPR Sentinel — Chainage-Aware AI & Deterministic IRC/MoRTH Validation Engine for NHAI Detailed Project Reports",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,green \"npm --workspace backend run dev\" \"npm --workspace frontend run dev\"",
+    "build": "npm --workspace backend run build && npm --workspace frontend run build",
+    "test": "npm --workspace backend test",
+    "generate:sample-dpr": "npm --workspace backend run generate:sample",
+    "eval": "npm --workspace backend run eval"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
